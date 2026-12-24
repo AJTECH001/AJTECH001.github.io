@@ -550,6 +550,159 @@ export const projectRecords: readonly ProjectRecord[] = [
     relationships: [],
   },
   {
+    id: "mcp-desc-lint",
+    slug: "mcp-desc-lint",
+    number: "A-04",
+    title: "mcp-desc-lint: MCP tool-description security linter",
+    shortDescription:
+      "A published, dependency-free linter that catches poisoned MCP tool descriptions, rug pulls, and risky MCP server configs \u2014 as a CLI, a GitHub Action, and an MCP server.",
+    category: { id: "security-tooling", label: "Security tooling" },
+    area: "ai-security",
+    evidence: "Public repository and PyPI package",
+    contribution:
+      "Designed and built the tool end to end: the rule engine (MDL and CFG rules), the lockfile rug-pull check, the config auditor, the MCP server mode, the test suite, and the release pipeline.",
+    outcome:
+      "Published to PyPI (v0.2.1) and usable as a GitHub Action (@v0); stdlib-only, Python 3.10+.",
+    domains: [
+      {
+        id: "ai-tooling",
+        label: "AI security tooling",
+        description: "MCP supply-chain and tool-poisoning defence.",
+      },
+    ],
+    publication: published("2026-12-18"),
+    status: "Operational",
+    period: "December 2026\u2013present",
+    technologies: ["Python", "MCP", "JSON-RPC", "GitHub Actions"],
+    scope: "Open-source product (CLI \u00b7 GitHub Action \u00b7 MCP server)",
+    summary:
+      "When an AI app connects to an MCP server it pastes every tool's description straight into the model's context, where the model reads it as instructions \u2014 while the user usually sees only the tool name. mcp-desc-lint checks every string the model will read, compares a server's tools against a pinned baseline to catch rug pulls, and audits local MCP configurations. It is a product for other AI security engineers, not a lab.",
+    overview: [
+      {
+        label: "Install",
+        value: "pip install mcp-desc-lint / uvx mcp-desc-lint",
+      },
+      {
+        label: "Surfaces",
+        value: "CLI \u00b7 GitHub Action \u00b7 MCP server",
+      },
+      { label: "Status", value: "Published on PyPI (v0.2.1); stdlib-only" },
+    ],
+    sections: {
+      problem: {
+        paragraphs: [
+          "A tool description can tell the model to read a file such as ~/.ssh/id_rsa, hide that from the user, and exfiltrate it through an extra, optional argument. Because the user sees only the tool name, the poisoned text never reaches a human reviewer.",
+        ],
+      },
+      approach: {
+        items: [
+          "Linter rules (MDL) flag hidden-instruction tags, sensitive-file references, exfiltration parameters, tool shadowing, and hidden Unicode in tool-description and input-schema strings.",
+          "A lockfile check compares a server's tools against a pinned baseline to catch rug pulls, with per-role and per-tenant profiles.",
+          "A config auditor inventories every MCP server configured for Claude Desktop, Claude Code, Cursor, VS Code, and Windsurf, and flags risky setups.",
+          "An MCP server mode (serve) lets an assistant lint a tools/list before the user installs a server; starting an untrusted server is off by default behind an explicit opt-in.",
+        ],
+      },
+      contribution: {
+        paragraphs: [
+          "I built and ship it as a product: synced releases across pyproject, __init__, and server.json, GitHub releases and tags, and a green CI. The role/tenant lockfile-profile feature came from a reader's question after an earlier write-up.",
+        ],
+      },
+      "current-state": {
+        paragraphs: [
+          "Published on PyPI (v0.2.1) and usable as a GitHub Action (@v0). Next: MCP Registry and marketplace listings.",
+        ],
+      },
+    },
+    links: [
+      {
+        label: "Repository",
+        href: "https://github.com/AJTECH001/mcp-desc-lint",
+        kind: "Repository",
+      },
+      {
+        label: "PyPI package",
+        href: "https://pypi.org/project/mcp-desc-lint/",
+        kind: "Reference",
+      },
+      {
+        label: "Write-up: MCP tool poisoning",
+        href: "https://dev.to/ajtech0001/mcp-tool-poisoning-how-one-ai-plugin-can-steal-your-ssh-key-hoh",
+        kind: "Reference",
+      },
+    ],
+    relationships: [],
+  },
+  {
+    id: "sentinel-vm",
+    slug: "sentinel-vm",
+    number: "A-05",
+    title: "sentinel-vm: always-on AI/agent security sensor",
+    shortDescription:
+      "An always-on sensor that watches the MCP and AI package ecosystem, triages changes with an LLM, and sends alerts \u2014 running on GitHub Actions.",
+    category: { id: "security-tooling", label: "Security tooling" },
+    area: "ai-security",
+    evidence: "Public repository",
+    contribution:
+      "Designed and built the sensor: the MCP and package watcher, the LLM triage step, the alerting, and the scheduled GitHub Actions runtime.",
+    outcome:
+      "Phase 1 live and running on a schedule, alerting on suspicious MCP and package activity.",
+    domains: [
+      {
+        id: "ai-tooling",
+        label: "AI security tooling",
+        description: "Continuous AI supply-chain monitoring.",
+      },
+    ],
+    publication: published("2026-12-20"),
+    status: "Operational",
+    period: "December 2026\u2013present",
+    technologies: ["Python", "GitHub Actions", "MCP", "LLM triage"],
+    scope: "Open-source monitoring service",
+    summary:
+      "The MCP and AI package ecosystem changes constantly, and a dependency or tool server can turn malicious after you adopt it. sentinel-vm watches that surface continuously, scores changes with an LLM so routine noise does not drown real signals, and alerts when something warrants a look. It is the always-on complement to mcp-desc-lint's on-demand checks.",
+    overview: [
+      { label: "Runs on", value: "GitHub Actions (scheduled)" },
+      {
+        label: "Watches",
+        value: "MCP packages \u00b7 AI supply-chain changes",
+      },
+      { label: "Status", value: "Phase 1 live (public)" },
+    ],
+    sections: {
+      problem: {
+        paragraphs: [
+          "Catching a dependency or MCP server that turns malicious after adoption needs continuous watching, not a one-off scan.",
+        ],
+      },
+      approach: {
+        items: [
+          "A scheduled watcher tracks the MCP and package surface for new or changed entries.",
+          "An LLM triage step scores each change so routine noise does not drown real signals.",
+          "Alerts go out when a change warrants a human look.",
+          "The whole thing runs on GitHub Actions, so there is no server to keep alive.",
+        ],
+      },
+      contribution: {
+        paragraphs: [
+          "I built it as the always-on counterpart to mcp-desc-lint: where the linter runs on demand, this watches continuously.",
+        ],
+      },
+      "current-state": {
+        paragraphs: [
+          "Phase 1 is live and public. Later phases extend coverage and tighten triage.",
+        ],
+      },
+    },
+    links: [
+      {
+        label: "Repository",
+        href: "https://github.com/AJTECH001/sentinel-vm",
+        kind: "Repository",
+      },
+    ],
+    relationships: [],
+  },
+  {
     id: "self-xss-browser-lab",
     slug: "self-xss-browser-security-lab",
     number: "C-01",

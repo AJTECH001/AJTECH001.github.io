@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { articles } from "@/lib/articles";
 import { publications } from "@/lib/publications";
 import { researchHref } from "@/lib/research";
 import { getSecurityArea, securityAreas } from "@/lib/security-areas";
@@ -32,7 +33,7 @@ export function WritingIndex({
         <p className="technical muted journal-count">
           {publications.length} reports ·{" "}
           {publications.filter((item) => item.availability === "Public").length}{" "}
-          public · {research.length} research notes
+          public · {articles.length} articles · {research.length} research notes
         </p>
       </header>
 
@@ -74,6 +75,47 @@ export function WritingIndex({
                   <span aria-hidden="true">
                     {item.availability === "Public" ? "↗" : "→"}
                   </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section className="writing-section" aria-labelledby="articles-heading">
+        <h2 id="articles-heading">Articles</h2>
+        <p className="writing-section-intro">
+          Technical write-ups published externally. Each links to the live
+          article and the project record it draws on.
+        </p>
+        <ul className="writing-research-list">
+          {articles.map((item) => {
+            const area = getSecurityArea(item.area);
+            return (
+              <li key={item.href}>
+                <div>
+                  <p className="eyebrow">
+                    Article · {area.label} · {item.date}
+                  </p>
+                  <h3>
+                    <a href={item.href}>{item.title}</a>
+                  </h3>
+                  <p>{item.summary}</p>
+                  {item.projectSlug ? (
+                    <p className="technical muted writing-availability">
+                      Public ·{" "}
+                      <Link href={`/work/${item.projectSlug}`}>
+                        Project record
+                      </Link>
+                    </p>
+                  ) : null}
+                </div>
+                <a
+                  className="text-link"
+                  href={item.href}
+                  aria-label={`Read article: ${item.title}`}
+                >
+                  Read article <span aria-hidden="true">↗</span>
                 </a>
               </li>
             );

@@ -72,6 +72,12 @@ export const professionalContent = {
       href: "https://x.com/Aj_Tech_01",
     },
     {
+      id: "devto",
+      label: "dev.to",
+      value: "dev.to/ajtech0001",
+      href: "https://dev.to/ajtech0001",
+    },
+    {
       id: "phone",
       label: "Phone",
       value: "+234 908 446 8784",
@@ -191,6 +197,14 @@ export const professionalContent = {
       issuer: "The Linux Foundation",
       detail: "Certificate ID: LF-rlevhrjsa9.",
       area: "cybersecurity",
+    },
+    {
+      name: "Secure AI/ML-Driven Software Development (LFEL1012)",
+      year: "2026",
+      issuer: "The Linux Foundation",
+      detail:
+        "Securing the use and review of AI/ML code assistants across the software development lifecycle.",
+      area: "ai-security",
     },
   ] satisfies Certification[],
   skills: [

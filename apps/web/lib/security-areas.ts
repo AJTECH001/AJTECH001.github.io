@@ -97,9 +97,15 @@ export const securityAreas: readonly SecurityArea[] = [
           "Attack-surface mapping, OWASP LLM-aligned audits, automated adversarial test planning, and reproducible reporting.",
         evidence: "A-02: 9-skill toolkit",
       },
+      {
+        title: "Shipped security tooling",
+        description:
+          "Published, installable tools: an MCP tool-description linter and an always-on AI supply-chain sensor.",
+        evidence: "A-04 (mcp-desc-lint, PyPI), A-05 (sentinel-vm)",
+      },
     ],
     developing:
-      "Next: publishing the toolkit and writing up the prompt injection research in full.",
+      "Next: a signed-manifest provenance check for MCP tools, extending mcp-desc-lint.",
   },
   {
     id: "cybersecurity",
