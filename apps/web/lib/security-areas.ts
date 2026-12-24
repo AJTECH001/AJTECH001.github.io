@@ -35,19 +35,19 @@ export const securityAreas: readonly SecurityArea[] = [
         title: "Smart contract auditing",
         description:
           "Time-boxed manual review with severity classification, proofs of concept, and remediation.",
-        evidence: "Three audit reports: B-01, B-02, B-03",
+        evidence: "RustFund Anchor audit (B-01)",
       },
       {
         title: "Solidity vulnerability classes",
         description:
           "Reentrancy, weak randomness, integer overflow, denial of service, signature malleability, and broken access control.",
-        evidence: "Findings in B-01 and B-02",
+        evidence: "Blockchain Innovation Hub and ImportaPay roles",
       },
       {
         title: "Rust and Solana program security",
         description:
           "Anchor account validation, PDA design, checks-effects-interactions in Rust, and Token-2022 transfer hooks.",
-        evidence: "B-03, B-04, Rust Security Bootcamp",
+        evidence: "B-01, B-02, Rust Security Bootcamp",
       },
       {
         title: "DeFi and payment protocols",

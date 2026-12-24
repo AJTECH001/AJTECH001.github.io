@@ -13,31 +13,7 @@ export type Publication = {
   availability: "Public" | "Private (summary published)";
 };
 
-const reports = "https://github.com/AJTECH001/audit-reports/blob/main";
-
 export const publications: readonly Publication[] = [
-  {
-    title: "Puppy Raffle audit report",
-    type: "Audit report",
-    date: "January 2026",
-    summary:
-      "4 high, 4 medium, and 8 informational findings, including reentrancy in refund and weak randomness in winner selection.",
-    area: "blockchain-security",
-    projectSlug: "puppy-raffle-audit",
-    href: `${reports}/PuppyRaffle-report.pdf`,
-    availability: "Public",
-  },
-  {
-    title: "Snowman Merkle Airdrop audit report",
-    type: "Audit report",
-    date: "January 2026",
-    summary:
-      "3 high, 3 medium, and 3 low findings, including unrestricted minting and an inconsistent EIP-712 type hash.",
-    area: "blockchain-security",
-    projectSlug: "snowman-merkle-airdrop-audit",
-    href: `${reports}/SnowmanMarkleAirdrop-report.pdf`,
-    availability: "Public",
-  },
   {
     title: "RustFund Anchor program audit report",
     type: "Audit report",

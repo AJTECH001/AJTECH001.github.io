@@ -164,111 +164,10 @@ export const researchRecords: readonly ResearchRecord[] = [
     relatedResearch: ["agent-guardrails-are-not-authorization"],
   },
   {
-    id: "recurring-smart-contract-vulnerabilities",
-    kind: "research",
-    slug: "recurring-smart-contract-vulnerability-classes",
-    number: "R-003",
-    title: "Recurring vulnerability classes across three audits",
-    summary:
-      "Patterns from the Puppy Raffle, Snowman Merkle Airdrop, and RustFund reviews: 29 findings, 10 of them high severity.",
-    publication: {
-      state: "published",
-      visibility: "public",
-      publishedAt: "2026-11-16",
-    },
-    updatedAt: "2026-11-16",
-    revision: "1",
-    domainIds: ["blockchain-security"],
-    evidence: [
-      projectEvidence(
-        "puppy-raffle-record",
-        "puppy-raffle-audit",
-        "B-01: 4 high, 4 medium, and 8 informational findings.",
-      ),
-      projectEvidence(
-        "snowman-record",
-        "snowman-merkle-airdrop-audit",
-        "B-02: 3 high, 3 medium, and 3 low findings.",
-      ),
-      projectEvidence(
-        "rustfund-record",
-        "rustfund-anchor-audit",
-        "B-03: 3 high findings and 1 medium finding.",
-      ),
-    ],
-    status: "Validated",
-    domain: "Blockchain Security",
-    period: "2026",
-    topics: [
-      "Smart contracts",
-      "Reentrancy",
-      "Access control",
-      "Signatures",
-      "Solana",
-    ],
-    technologies: ["Solidity", "Rust", "Anchor"],
-    question:
-      "Which root causes recur across small protocols, regardless of language or chain?",
-    context:
-      "These are three time-boxed reviews of training and First Flight codebases, two in Solidity and one in Rust with Anchor.",
-    findings: [
-      "Ordering of external calls and state updates: reentrancy in Puppy Raffle's refund and Snowman's claim, and a checks-effects-interactions violation in RustFund's refund. The bug class carries across languages.",
-      "Missing or weak authorization: unrestricted NFT minting (Snowman) and unrestricted creator withdrawal (RustFund). Both are cases of business rules that exist in the specification but not in the code.",
-      "Unsafe arithmetic and accounting: fee overflow (Puppy Raffle, Snowman) and unrecorded contribution amounts (RustFund).",
-      "Denial of service through assumptions about other actors: winners that cannot receive funds, forced ETH breaking balance checks, and a global purchase timer any user can reset.",
-      "Cryptographic glue: an EIP-712 type hash that does not match the signed struct, and signature malleability.",
-    ],
-    implications: [
-      "Start every review by writing down which business rules must hold on-chain, then look for the code that enforces each one.",
-    ],
-    limitations: [
-      "Three small codebases are a small sample; they show recurring patterns, not frequency in production protocols.",
-    ],
-    currentState:
-      "Updated with each new review. The RustFund report will be published alongside the others.",
-    relationships: [
-      {
-        id: "r003-b01",
-        from: {
-          kind: "research",
-          id: "recurring-smart-contract-vulnerabilities",
-        },
-        to: { kind: "project", id: "puppy-raffle-audit" },
-        predicate: "explains",
-        explanation: "Puppy Raffle findings contribute to these patterns.",
-        evidenceIds: ["puppy-raffle-record"],
-      },
-      {
-        id: "r003-b02",
-        from: {
-          kind: "research",
-          id: "recurring-smart-contract-vulnerabilities",
-        },
-        to: { kind: "project", id: "snowman-airdrop-audit" },
-        predicate: "explains",
-        explanation:
-          "Snowman Merkle Airdrop findings contribute to these patterns.",
-        evidenceIds: ["snowman-record"],
-      },
-      {
-        id: "r003-b03",
-        from: {
-          kind: "research",
-          id: "recurring-smart-contract-vulnerabilities",
-        },
-        to: { kind: "project", id: "rustfund-audit" },
-        predicate: "explains",
-        explanation: "RustFund findings show the same classes in Rust.",
-        evidenceIds: ["rustfund-record"],
-      },
-    ],
-    relatedResearch: ["solana-account-validation"],
-  },
-  {
     id: "solana-account-validation",
     kind: "research",
     slug: "solana-program-security-account-validation",
-    number: "R-004",
+    number: "R-003",
     title: "Solana program security starts with account validation",
     summary:
       "Notes from building and auditing Anchor programs: signer checks, PDA seeds, and the business rules Anchor cannot infer.",
@@ -284,12 +183,12 @@ export const researchRecords: readonly ResearchRecord[] = [
       projectEvidence(
         "solana-programs-record",
         "solana-access-control-programs",
-        "B-04 lists the published Anchor programs built around access control.",
+        "B-02 lists the published Anchor programs built around access control.",
       ),
       projectEvidence(
         "rustfund-validation-record",
         "rustfund-anchor-audit",
-        "B-03 records the authorization and accounting findings in an Anchor program.",
+        "B-01 records the authorization and accounting findings in an Anchor program.",
       ),
     ],
     status: "Ongoing",
@@ -323,11 +222,10 @@ export const researchRecords: readonly ResearchRecord[] = [
         to: { kind: "project", id: "solana-access-control-programs" },
         predicate: "documents",
         explanation:
-          "The programs in B-04 are the builder's side of this note.",
+          "The programs in B-02 are the builder's side of this note.",
         evidenceIds: ["solana-programs-record"],
       },
     ],
     relatedProjects: ["rustfund-audit"],
-    relatedResearch: ["recurring-smart-contract-vulnerabilities"],
   },
 ];
