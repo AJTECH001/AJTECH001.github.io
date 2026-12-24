@@ -184,6 +184,20 @@ export const professionalContent = {
   ],
   certifications: [
     {
+      name: "AI Red Teaming (with Distinction)",
+      year: "2026",
+      issuer: "Science of Apps",
+      detail: "Credential ID SOA-ART-N3M9-ZZ24.",
+      area: "ai-security",
+    },
+    {
+      name: "AWS for Red Teamers",
+      year: "2026",
+      issuer: "SpecterOps",
+      detail: "Credential ID r9ef4m834ypy.",
+      area: "cybersecurity",
+    },
+    {
       name: "Rust Security Bootcamp",
       year: "2026",
       issuer: "Rektoff × Solana Foundation",
@@ -192,19 +206,26 @@ export const professionalContent = {
       area: "blockchain-security",
     },
     {
-      name: "Introduction to Linux (LFS101)",
-      year: "2026",
-      issuer: "The Linux Foundation",
-      detail: "Certificate ID: LF-rlevhrjsa9.",
-      area: "cybersecurity",
-    },
-    {
       name: "Secure AI/ML-Driven Software Development (LFEL1012)",
       year: "2026",
       issuer: "The Linux Foundation",
       detail:
-        "Securing the use and review of AI/ML code assistants across the software development lifecycle.",
+        "Credential ID 74793644-10f7-4a6c-8e2e-c7b5c0d1c79c. Securing the use and review of AI/ML code assistants across the software development lifecycle.",
       area: "ai-security",
+    },
+    {
+      name: "Introduction to Linux (LFS101)",
+      year: "2026",
+      issuer: "The Linux Foundation",
+      detail: "Credential ID 9021f1f3-f6aa-4fdd-a6b6-322211b0cfa5.",
+      area: "cybersecurity",
+    },
+    {
+      name: "Introduction to Datacenter",
+      year: "2026",
+      issuer: "Microsoft",
+      detail: "Microsoft data-center fundamentals.",
+      area: "cybersecurity",
     },
   ] satisfies Certification[],
   skills: [
