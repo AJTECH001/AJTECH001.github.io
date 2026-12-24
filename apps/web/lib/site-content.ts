@@ -31,7 +31,7 @@ export const siteContent = {
     featuredProjectIds: [
       "puppy-raffle-audit",
       "ai-agent-ctf-assessment",
-      "indirect-prompt-injection-lab",
+      "mcp-desc-lint",
     ],
   },
   contact: {
