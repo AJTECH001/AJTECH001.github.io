@@ -29,7 +29,7 @@ export const siteContent = {
     description:
       "Audits, assessments, and research labs, each with its problem, method, my contribution, and its findings.",
     featuredProjectIds: [
-      "puppy-raffle-audit",
+      "rustfund-audit",
       "ai-agent-ctf-assessment",
       "mcp-desc-lint",
     ],

@@ -3,192 +3,14 @@ import type { ProjectRecord } from "@/types/project";
 const published = (publishedAt: string) =>
   ({ state: "published", visibility: "public", publishedAt }) as const;
 
-const auditReportsRepository = "https://github.com/AJTECH001/audit-reports";
-
 // Every record is backed by a report, repository, or lab the owner produced.
 // Severity counts are copied from the reports. Private reports are summarised
 // without exploit payloads, CTF flags, or step-by-step solutions.
 export const projectRecords: readonly ProjectRecord[] = [
   {
-    id: "puppy-raffle-audit",
-    slug: "puppy-raffle-audit",
-    number: "B-01",
-    title: "Puppy Raffle security audit",
-    shortDescription:
-      "Time-boxed manual review of an NFT raffle contract, covering fund handling, randomness, and winner selection.",
-    category: { id: "smart-contract-audit", label: "Smart contract audit" },
-    area: "blockchain-security",
-    evidence: "Public report",
-    contribution:
-      "Sole reviewer: scoped the codebase, identified and classified every finding, wrote proofs of concept, and authored the report.",
-    findings: [
-      { severity: "High", count: 4 },
-      { severity: "Medium", count: 4 },
-      { severity: "Informational", count: 8 },
-    ],
-    outcome:
-      "16 findings, including reentrancy that drains the contract balance.",
-    domains: [
-      {
-        id: "evm",
-        label: "EVM / Solidity",
-        description: "Solidity smart contract review.",
-      },
-    ],
-    publication: published("2026-01-07"),
-    status: "Completed",
-    period: "January 2026",
-    technologies: ["Solidity", "Foundry", "EVM"],
-    scope: "PuppyRaffle.sol · commit 22bbbb2",
-    summary:
-      "A security review of Puppy Raffle, a protocol that raffles NFTs of varying rarity and splits entrance fees between the winner and a fee address. The review was carried out on the Cyfrin Puppy Raffle training codebase.",
-    overview: [
-      { label: "Target", value: "PuppyRaffle.sol" },
-      { label: "Commit", value: "22bbbb2c47f3f2b78c1b134590baf41383fd354f" },
-      { label: "Method", value: "Manual review with proof-of-concept tests" },
-      { label: "Report", value: "Published January 7, 2026" },
-    ],
-    sections: {
-      problem: {
-        paragraphs: [
-          "The raffle holds participant funds, refunds entrants, selects a winner, and mints an NFT whose rarity is derived on-chain. Each of those steps is a place where value can be redirected or the protocol can be halted.",
-        ],
-      },
-      approach: {
-        items: [
-          "Mapped roles (owner, players, fee address) and the flow of funds through enterRaffle, refund, selectWinner, and withdrawFees.",
-          "Checked state updates against external calls, the source of randomness, arithmetic on fee accounting, and the assumptions behind the active-player checks.",
-          "Wrote proofs of concept for the high-impact findings and classified each by impact and likelihood.",
-        ],
-      },
-      contribution: {
-        paragraphs: [
-          "I carried out the review alone and authored the full report, including severity rationale and recommended mitigations for each finding.",
-        ],
-      },
-      findings: {
-        items: [
-          "[H-1] Reentrancy in refund lets an entrant drain the contract balance, because the player slot is cleared after the external transfer.",
-          "[H-2] Weak randomness in selectWinner allows a caller to predict or influence the winner and NFT rarity.",
-          "[H-3] Integer overflow of totalFees silently loses accumulated fees.",
-          "[H-4] A malicious winner can permanently halt the raffle.",
-          "[M-1–M-4] Denial of service in the duplicate-entrant check, griefing of withdrawFees through forced ETH, an unsafe fee cast, and winners that cannot receive funds blocking new rounds.",
-          "Eight informational issues, from floating pragmas and magic numbers to an erroneous index for the active player.",
-        ],
-      },
-      lessons: {
-        items: [
-          "Checks-effects-interactions ordering still decides whether refund-style functions are safe.",
-          "On-chain values such as timestamps and caller addresses are not a source of randomness.",
-          "Balance-equality invariants turn forced ETH transfers into denial of service.",
-        ],
-      },
-    },
-    links: [
-      {
-        label: "Puppy Raffle audit report (PDF)",
-        href: `${auditReportsRepository}/blob/main/PuppyRaffle-report.pdf`,
-        kind: "Report",
-      },
-      {
-        label: "audit-reports repository",
-        href: auditReportsRepository,
-        kind: "Repository",
-      },
-    ],
-    relationships: [],
-  },
-  {
-    id: "snowman-airdrop-audit",
-    slug: "snowman-merkle-airdrop-audit",
-    number: "B-02",
-    title: "Snowman Merkle Airdrop security audit",
-    shortDescription:
-      "Review of an ERC-20 and ERC-721 airdrop that verifies eligibility with Merkle proofs and EIP-712 signatures.",
-    category: { id: "smart-contract-audit", label: "Smart contract audit" },
-    area: "blockchain-security",
-    evidence: "Public report",
-    contribution:
-      "Sole reviewer: modelled the claim flow, identified and classified every finding, and authored the report.",
-    findings: [
-      { severity: "High", count: 3 },
-      { severity: "Medium", count: 3 },
-      { severity: "Low", count: 3 },
-    ],
-    outcome:
-      "9 findings, including unrestricted NFT minting and an inconsistent signature type hash.",
-    domains: [
-      {
-        id: "evm",
-        label: "EVM / Solidity",
-        description: "Solidity smart contract review.",
-      },
-    ],
-    publication: published("2026-01-07"),
-    status: "Completed",
-    period: "January 2026",
-    technologies: ["Solidity", "Foundry", "Merkle proofs", "EIP-712"],
-    scope: "SnowmanAirdrop.sol · Snow.sol · Snowman.sol",
-    summary:
-      "A security review of a protocol that distributes Snow tokens and Snowman NFTs to eligible users through Merkle proof verification and signed claims. The target is the CodeHawks Snowman Merkle Airdrop First Flight codebase.",
-    overview: [
-      { label: "Target", value: "SnowmanAirdrop.sol, Snow.sol, Snowman.sol" },
-      { label: "Roles", value: "Owner · Receiver · Minter" },
-      { label: "Method", value: "Manual review with proof-of-concept tests" },
-      { label: "Report", value: "Published January 7, 2026" },
-    ],
-    sections: {
-      problem: {
-        paragraphs: [
-          "Airdrops combine access control (who may mint), cryptographic eligibility (Merkle proofs and signatures), and token accounting. A flaw in any of them lets ineligible users claim or eligible users be denied.",
-        ],
-      },
-      approach: {
-        items: [
-          "Traced the claim path from signature verification through Merkle proof checks to NFT minting.",
-          "Compared the EIP-712 type hash with the struct actually signed, and reviewed signature handling for malleability.",
-          "Reviewed minting permissions, fee arithmetic, and time-based purchase logic for abuse and denial of service.",
-        ],
-      },
-      contribution: {
-        paragraphs: [
-          "I carried out the review alone and authored the full report with severity classification and mitigations.",
-        ],
-      },
-      findings: {
-        items: [
-          "[H-1] Unrestricted NFT minting in Snowman.sol lets anyone mint.",
-          "[H-2] Potential reentrancy in SnowmanAirdrop.claimSnowman.",
-          "[H-3] An inconsistent MESSAGE_TYPEHASH breaks the signed-claim scheme.",
-          "[M-1–M-3] Front-running that denies a user's claim by changing their balance, signature malleability, and an unchecked fee overflow.",
-          "[L-1–L-3] A missing claim-status check, a global timer reset that enables denial of service in buySnow, and a magic number.",
-        ],
-      },
-      lessons: {
-        items: [
-          "Signature schemes fail quietly: a type hash that does not match the signed struct still compiles.",
-          "Eligibility that depends on a live balance can be changed by anyone who can send tokens.",
-        ],
-      },
-    },
-    links: [
-      {
-        label: "Snowman Merkle Airdrop audit report (PDF)",
-        href: `${auditReportsRepository}/blob/main/SnowmanMarkleAirdrop-report.pdf`,
-        kind: "Report",
-      },
-      {
-        label: "audit-reports repository",
-        href: auditReportsRepository,
-        kind: "Repository",
-      },
-    ],
-    relationships: [],
-  },
-  {
     id: "rustfund-audit",
     slug: "rustfund-anchor-audit",
-    number: "B-03",
+    number: "B-01",
     title: "RustFund Anchor program audit",
     shortDescription:
       "Security review of a Solana crowdfunding program written in Rust with the Anchor framework.",
@@ -261,7 +83,7 @@ export const projectRecords: readonly ProjectRecord[] = [
   {
     id: "solana-access-control-programs",
     slug: "solana-access-control-programs",
-    number: "B-04",
+    number: "B-02",
     title: "Solana programs: access control and Token-2022 transfer hooks",
     shortDescription:
       "Anchor programs that enforce who may move tokens, built to understand Solana's account-validation surface from the builder's side.",
